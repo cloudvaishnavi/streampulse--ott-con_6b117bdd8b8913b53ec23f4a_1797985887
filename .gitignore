@@ -1,0 +1,58 @@
+# Salesforce cache & auth
+.sf/
+.sfdx/
+.localdevserver/
+deploy-options.json
+auth/
+*.sfdx
+*.auth
+*.pem
+*.key
+
+# Private course / requirements documents
+requirements/
+
+# Scratch & temporary verification files
+scratch/
+*.tmp
+*.bak
+scratch_*.apex
+
+# LWC VSCode autocomplete
+**/lwc/jsconfig.json
+
+# LWC Jest coverage reports
+coverage/
+
+# Logs
+logs/
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+
+# ApexPMD & ESLint caches
+.pmdCache
+.eslintcache
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Local environment variables & credentials
+.env
+.env.*
+*.env
+credentials.*
+secrets.*
+
+# Final handover archives
+/StreamPulse_Final_Submission.zip
+/StreamPulse_Final_Source_Code.zip

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Content_Type__c</fullName>
+    <description>Specifies whether the OTT content is a movie or web series.</description>
+    <inlineHelpText>Select the type of OTT content.</inlineHelpText>
+    <label>Content Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Movie</fullName>
+                <default>false</default>
+                <label>Movie</label>
+            </value>
+            <value>
+                <fullName>Web Series</fullName>
+                <default>false</default>
+                <label>Web Series</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

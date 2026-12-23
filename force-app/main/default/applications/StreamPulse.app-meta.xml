@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#1E3A8A</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>StreamPulse: OTT Content Licensing, Expiry Monitoring &amp; Royalty Engine.</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>StreamPulse</label>
+    <navType>Standard</navType>
+    <tabs>StreamPulse_Dashboard</tabs>
+    <tabs>OTT_Content__c</tabs>
+    <tabs>Studio__c</tabs>
+    <tabs>Territory__c</tabs>
+    <tabs>Licence_Agreement__c</tabs>
+    <tabs>View_Log__c</tabs>
+    <tabs>Royalty_Statement__c</tabs>
+    <tabs>Royalty_Line__c</tabs>
+    <tabs>Licence_Alert_Log__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

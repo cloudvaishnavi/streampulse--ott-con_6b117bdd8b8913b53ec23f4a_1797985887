@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Territory where view occurred.</description>
+    <label>Territory</label>
+    <referenceTo>Territory__c</referenceTo>
+    <relationshipLabel>View Logs</relationshipLabel>
+    <relationshipName>View_Logs</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

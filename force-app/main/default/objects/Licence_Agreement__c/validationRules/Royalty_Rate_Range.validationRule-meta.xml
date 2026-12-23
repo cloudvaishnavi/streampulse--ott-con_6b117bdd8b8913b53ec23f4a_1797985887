@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Royalty_Rate_Range</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(ISBLANK(Royalty_Rate__c)) &amp;&amp; (Royalty_Rate__c &lt; 0 || Royalty_Rate__c &gt; 100)</errorConditionFormula>
+    <errorDisplayField>Royalty_Rate__c</errorDisplayField>
+    <errorMessage>Contract Royalty Rate must be between 0% and 100%.</errorMessage>
+</ValidationRule>

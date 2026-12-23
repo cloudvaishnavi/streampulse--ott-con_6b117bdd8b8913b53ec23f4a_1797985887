@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>View_Count_Non_Negative</fullName>
+    <active>true</active>
+    <errorConditionFormula>View_Count__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>View_Count__c</errorDisplayField>
+    <errorMessage>View Count cannot be negative.</errorMessage>
+</ValidationRule>

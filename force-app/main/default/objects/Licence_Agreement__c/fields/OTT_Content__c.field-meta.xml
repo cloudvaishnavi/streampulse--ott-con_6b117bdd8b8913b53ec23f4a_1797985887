@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OTT_Content__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Content title covered by this licence.</description>
+    <label>OTT Content</label>
+    <referenceTo>OTT_Content__c</referenceTo>
+    <relationshipLabel>Licence Agreements</relationshipLabel>
+    <relationshipName>Licence_Agreements</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,291 @@
+<template>
+    <div class="sp-shell slds-p-around_medium">
+        <!-- Executive Header -->
+        <header class="sp-header slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <span class="sp-brand-icon">
+                            <lightning-icon icon-name="standard:live_chat" alternative-text="StreamPulse" size="medium" variant="inverse"></lightning-icon>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <h1 class="sp-title">StreamPulse Analytics &amp; Royalty Dashboard</h1>
+                        <p class="sp-subtitle">OTT Content Licensing, Expiry Monitoring &amp; Monthly Royalty Statements</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-text-align_right sp-header-actions">
+                <span class={configBadgeClass}>{configBadgeLabel}</span>
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    disabled={isLoading}
+                    class="slds-m-left_small"
+                ></lightning-button>
+            </div>
+        </header>
+
+        <!-- Missing Task 1.3 Config Banner -->
+        <template lwc:if={showConfigBanner}>
+            <div class="sp-banner slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_medium" role="alert">
+                <lightning-icon icon-name="utility:warning" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                <span>
+                    <strong>Royalty Configuration Pending (Task 1.3):</strong>
+                    {configMessage} Missing configuration is never displayed as zero payable royalty.
+                </span>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template lwc:if={errorMessage}>
+            <div class="slds-box slds-theme_error slds-m-bottom_medium" role="alert">
+                <p><strong>Unable to load dashboard data:</strong> {errorMessage}</p>
+            </div>
+        </template>
+
+        <!-- Loading Spinner -->
+        <template lwc:if={isLoading}>
+            <div class="sp-spinner-wrap">
+                <lightning-spinner alternative-text="Loading StreamPulse data..." size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- 8 KPI Summary Cards -->
+        <section class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-navy">
+                    <div class="sp-kpi-label">Total Studios</div>
+                    <div class="sp-kpi-value">{kpis.totalStudios}</div>
+                    <div class="sp-kpi-meta">Active &amp; registered partners</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-indigo">
+                    <div class="sp-kpi-label">Content Titles</div>
+                    <div class="sp-kpi-value">{kpis.totalContents}</div>
+                    <div class="sp-kpi-meta">Movies &amp; web series</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-teal">
+                    <div class="sp-kpi-label">Active Licences</div>
+                    <div class="sp-kpi-value">{kpis.activeLicences}</div>
+                    <div class="sp-kpi-meta">Approved &amp; active agreements</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-amber">
+                    <div class="sp-kpi-label">Expiring (≤30 Days)</div>
+                    <div class="sp-kpi-value">{kpis.expiringSoonLicences}</div>
+                    <div class="sp-kpi-meta">Requires renewal review</div>
+                </article>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-navy">
+                    <div class="sp-kpi-label">Total Views</div>
+                    <div class="sp-kpi-value">
+                        <lightning-formatted-number value={kpis.totalViews}></lightning-formatted-number>
+                    </div>
+                    <div class="sp-kpi-meta">Filtered period aggregate</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-indigo">
+                    <div class="sp-kpi-label">Total Revenue</div>
+                    <div class="sp-kpi-value">
+                        <lightning-formatted-number value={kpis.totalRevenue} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                    </div>
+                    <div class="sp-kpi-meta">Filtered attributable revenue</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-teal">
+                    <div class="sp-kpi-label">Verified Royalties</div>
+                    <div class="sp-kpi-value">
+                        <template lwc:if={hasVerifiedRoyalties}>
+                            <lightning-formatted-number value={kpis.verifiedTotalRoyalties} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                        </template>
+                        <template lwc:else>
+                            <span class="sp-kpi-pending">Pending Config</span>
+                        </template>
+                    </div>
+                    <div class="sp-kpi-meta">{verifiedRoyaltyMeta}</div>
+                </article>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                <article class="sp-kpi sp-kpi-slate">
+                    <div class="sp-kpi-label">Pending Statements</div>
+                    <div class="sp-kpi-value">{kpis.pendingStatements}</div>
+                    <div class="sp-kpi-meta">{kpis.missingConfigStatements} awaiting rate config</div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Responsive Filter Bar -->
+        <section class="sp-panel slds-m-bottom_medium">
+            <div class="sp-panel-head slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+                <h2 class="sp-panel-title">Filters</h2>
+                <lightning-button label="Reset Filters" variant="base" onclick={handleResetFilters}></lightning-button>
+            </div>
+            <div class="slds-grid slds-wrap slds-gutters_x-small">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="studioId" label="Studio" value={filters.studioId} options={studioOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="contentId" label="Content Title" value={filters.contentId} options={contentOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="territoryId" label="Territory" value={filters.territoryId} options={territoryOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-input name="searchTerm" type="search" label="Search Statements" placeholder="Statement #, Studio, Period..." value={filters.searchTerm} onchange={handleFilterChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="periodYear" label="Year" value={filters.periodYear} options={yearOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="periodMonth" label="Month" value={filters.periodMonth} options={monthOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="licenceStatus" label="Licence Status" value={filters.licenceStatus} options={licenceStatusOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_x-small">
+                    <lightning-combobox name="statementStatus" label="Statement Status" value={filters.statementStatus} options={statementStatusOptions} onchange={handleFilterChange}></lightning-combobox>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Tabbed Analytics Workspace -->
+        <section class="sp-panel">
+            <lightning-tabset variant="scoped">
+                <!-- Tab 1: Royalty Statements -->
+                <lightning-tab label={statementsTabLabel} value="statements">
+                    <template lwc:if={hasStatements}>
+                        <div class="sp-table-wrap">
+                            <lightning-datatable
+                                key-field="id"
+                                data={sortedStatements}
+                                columns={statementColumns}
+                                sorted-by={stmtSortBy}
+                                sorted-direction={stmtSortDir}
+                                onsort={handleStmtSort}
+                                hide-checkbox-column
+                            ></lightning-datatable>
+                        </div>
+                        <div class="sp-totals-bar slds-grid slds-wrap slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                                <span class="sp-total-lbl">Statements:</span>
+                                <strong>{totals.statementCount}</strong>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                                <span class="sp-total-lbl">Total Views:</span>
+                                <strong><lightning-formatted-number value={totals.totalViews}></lightning-formatted-number></strong>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                                <span class="sp-total-lbl">Total Revenue:</span>
+                                <strong><lightning-formatted-number value={totals.totalRevenue} format-style="currency" currency-code="INR"></lightning-formatted-number></strong>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                                <span class="sp-total-lbl">Total Royalties:</span>
+                                <strong><lightning-formatted-number value={totals.totalRoyalties} format-style="currency" currency-code="INR"></lightning-formatted-number></strong>
+                            </div>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="sp-empty">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="sp-empty-title">No royalty statements match the selected filters.</p>
+                            <p class="sp-empty-sub">Run StreamPulseRoyaltyBatch for a period or adjust your filter selections.</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+
+                <!-- Tab 2: Royalty Line Details -->
+                <lightning-tab label={linesTabLabel} value="lines">
+                    <template lwc:if={hasLines}>
+                        <div class="sp-table-wrap">
+                            <lightning-datatable
+                                key-field="id"
+                                data={sortedLines}
+                                columns={lineColumns}
+                                sorted-by={lineSortBy}
+                                sorted-direction={lineSortDir}
+                                onsort={handleLineSort}
+                                hide-checkbox-column
+                            ></lightning-datatable>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="sp-empty">
+                            <lightning-icon icon-name="utility:table" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="sp-empty-title">No royalty line details available for the current filters.</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+
+                <!-- Tab 3: Licence Monitoring -->
+                <lightning-tab label="Licence Monitoring" value="licences">
+                    <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                            <div class="sp-mini-stat sp-mini-teal">
+                                <span class="sp-mini-val">{licenceMonitoring.activeCount}</span>
+                                <span class="sp-mini-lbl">Active / Approved</span>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                            <div class="sp-mini-stat sp-mini-indigo">
+                                <span class="sp-mini-val">{licenceMonitoring.pendingApprovalCount}</span>
+                                <span class="sp-mini-lbl">Pending Approvals</span>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                            <div class="sp-mini-stat sp-mini-amber">
+                                <span class="sp-mini-val">{licenceMonitoring.expiringSoonCount}</span>
+                                <span class="sp-mini-lbl">Expiring ≤30 Days</span>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                            <div class="sp-mini-stat sp-mini-slate">
+                                <span class="sp-mini-val">{licenceMonitoring.expiredCount}</span>
+                                <span class="sp-mini-lbl">Expired</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sp-subhead slds-m-bottom_x-small">Licences Expiring Within 30 Days</h3>
+                    <template lwc:if={hasExpiringLicences}>
+                        <div class="sp-table-wrap slds-m-bottom_medium">
+                            <lightning-datatable key-field="id" data={licenceMonitoring.expiringLicences} columns={licenceColumns} hide-checkbox-column></lightning-datatable>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="sp-muted slds-m-bottom_medium">No licences currently expiring within 30 days.</p>
+                    </template>
+
+                    <h3 class="sp-subhead slds-m-bottom_x-small">Pending Approvals</h3>
+                    <template lwc:if={hasPendingLicences}>
+                        <div class="sp-table-wrap slds-m-bottom_medium">
+                            <lightning-datatable key-field="id" data={licenceMonitoring.pendingLicences} columns={licenceColumns} hide-checkbox-column></lightning-datatable>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="sp-muted slds-m-bottom_medium">No licences pending approval.</p>
+                    </template>
+
+                    <h3 class="sp-subhead slds-m-bottom_x-small">Recent Expiry &amp; Lifecycle Alerts</h3>
+                    <template lwc:if={hasAlerts}>
+                        <div class="sp-table-wrap">
+                            <lightning-datatable key-field="id" data={licenceMonitoring.recentAlerts} columns={alertColumns} hide-checkbox-column></lightning-datatable>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="sp-muted">No licence alerts logged yet.</p>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+        </section>
+    </div>
+</template>

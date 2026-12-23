@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Licence_Status__c</fullName>
+    <description>Current lifecycle status of the licence.</description>
+    <label>Licence Status</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Draft</fullName><default>true</default><label>Draft</label></value>
+            <value><fullName>Pending Approval</fullName><default>false</default><label>Pending Approval</label></value>
+            <value><fullName>Approved</fullName><default>false</default><label>Approved</label></value>
+            <value><fullName>Active</fullName><default>false</default><label>Active</label></value>
+            <value><fullName>Expiring Soon</fullName><default>false</default><label>Expiring Soon</label></value>
+            <value><fullName>Expired</fullName><default>false</default><label>Expired</label></value>
+            <value><fullName>Suspended</fullName><default>false</default><label>Suspended</label></value>
+            <value><fullName>Terminated</fullName><default>false</default><label>Terminated</label></value>
+            <value><fullName>Renewed</fullName><default>false</default><label>Renewed</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

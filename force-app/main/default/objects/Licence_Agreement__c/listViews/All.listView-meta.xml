@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Agreement_Reference__c</columns>
+    <columns>Studio__c</columns>
+    <columns>OTT_Content__c</columns>
+    <columns>Licence_Start_Date__c</columns>
+    <columns>Licence_End_Date__c</columns>
+    <columns>Days_Until_Expiry__c</columns>
+    <columns>Licence_Status__c</columns>
+    <columns>Approval_Status__c</columns>
+    <filterScope>Everything</filterScope>
+
+    <label>All Licence Agreements</label>
+</ListView>

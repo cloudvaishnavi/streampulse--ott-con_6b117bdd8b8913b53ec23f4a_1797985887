@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>StreamPulse</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>LicenceRenewalService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>StreamPulseDashboardController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>StreamPulse Licensing Manager access: full licensing, content, studio, territory, and dashboard access with read-only royalty visibility.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>StreamPulse Licensing Manager</label>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Studio__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Territory__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>OTT_Content__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Licence_Agreement__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Licence_Territory__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Licence_Alert_Log__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Royalty_Statement__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Royalty_Line__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <tabSettings><tab>StreamPulse_Dashboard</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>OTT_Content__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Studio__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Territory__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Licence_Agreement__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Licence_Alert_Log__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Royalty_Statement__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Royalty_Line__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

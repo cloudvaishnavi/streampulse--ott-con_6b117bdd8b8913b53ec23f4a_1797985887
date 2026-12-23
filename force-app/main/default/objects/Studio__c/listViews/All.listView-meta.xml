@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Studio_Code__c</columns>
+    <columns>Primary_Contact_Name__c</columns>
+    <columns>Email__c</columns>
+    <columns>Country__c</columns>
+    <columns>Payout_Currency__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+
+    <label>All Studios</label>
+</ListView>

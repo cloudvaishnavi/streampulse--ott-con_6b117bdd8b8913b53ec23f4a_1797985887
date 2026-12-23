@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>DEMO Tier 3 (Above 10L)</label>
+    <protected>false</protected>
+    <values><field>Active__c</field><value xsi:type="xsd:boolean">true</value></values>
+    <values><field>Calculation_Method__c</field><value xsi:type="xsd:string">Progressive</value></values>
+    <values><field>Currency_Code__c</field><value xsi:type="xsd:string">INR</value></values>
+    <values><field>Effective_From__c</field><value xsi:type="xsd:date">2026-01-01</value></values>
+    <values><field>Effective_To__c</field><value xsi:nil="true"/></values>
+    <values><field>Max_Views__c</field><value xsi:nil="true"/></values>
+    <values><field>Min_Views__c</field><value xsi:type="xsd:double">1000001.0</value></values>
+    <values><field>Rate_Basis__c</field><value xsi:type="xsd:string">PER_VIEW</value></values>
+    <values><field>Rate_Per_View__c</field><value xsi:type="xsd:double">0.05</value></values>
+    <values><field>Rate_Percent__c</field><value xsi:nil="true"/></values>
+    <values><field>Sequence_Order__c</field><value xsi:type="xsd:double">3.0</value></values>
+    <values><field>Territory_Code__c</field><value xsi:type="xsd:string">ALL</value></values>
+</CustomMetadata>

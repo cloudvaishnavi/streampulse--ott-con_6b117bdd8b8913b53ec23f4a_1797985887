@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Active_Without_Approval</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Licence_Status__c), ISPICKVAL(Licence_Status__c, "Active"), NOT(ISPICKVAL(Approval_Status__c, "Approved")))</errorConditionFormula>
+    <errorDisplayField>Licence_Status__c</errorDisplayField>
+    <errorMessage>A licence agreement must be Approved before moving to Active status.</errorMessage>
+</ValidationRule>
